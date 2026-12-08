@@ -252,7 +252,7 @@ public:
     MOCK_METHOD(void, WaitForSequencerIdle, (), (override));
     MOCK_METHOD(std::vector<uint16_t>, GetPulsersStatusRegister, (), (override));
     MOCK_METHOD(std::vector<std::string>, GetPulserStatusRegisterDescription, (uint16_t status), (override));
-    MOCK_METHOD(void, SetHVPSVoltage, (uint8_t), (override));
+    MOCK_METHOD(void, SetHVPSVoltage, (float), (override));
     MOCK_METHOD(void, SetCustomHvpsFuseThresholds, (::us4us::us4r::HvpsRails rail, const ::us4us::us4r::HvpsFuseCustomThresholds& thresholds), (override));
     MOCK_METHOD(int64_t, GetHVPSTuningTimestamp, (), (override));
     MOCK_METHOD(IUs4OEM::OemType, GetOemType, (), (override));

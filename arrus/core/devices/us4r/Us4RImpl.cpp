@@ -445,7 +445,7 @@ void Us4RImpl::setVoltageUnsafe(const std::vector<std::optional<HVVoltage>> &vol
     }
 }
 
-unsigned char Us4RImpl::getVoltage() {
+float Us4RImpl::getVoltage() {
     ARRUS_REQUIRES_TRUE(!hv.empty(), "No HV have been set.");
     return hv[0]->getVoltage();
 }

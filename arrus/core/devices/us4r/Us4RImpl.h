@@ -122,7 +122,7 @@ public:
     float getCurrentSamplingFrequency() const override;
     void checkState() const override;
     void checkVoltage(Voltage voltageMinus, Voltage voltagePlus, float tolerance, int retries, HVModelId hvModel, bool isHVPS);
-    unsigned char getVoltage() override;
+    float getVoltage() override;
     float getMeasuredPVoltage() override;
     float getMeasuredMVoltage() override;
     float getMeasuredHVPVoltage(uint8_t oemId) override;

@@ -15,7 +15,7 @@ struct TestProbeSettings {
     Tuple<ProbeModel::ElementIdxType> numberOfElements{192};
     Tuple<double> pitch{0.3e-3};
     Interval<float> txFrequencyRange = {1e6, 10e6};
-    Interval<uint8> voltageRange = {0, 90};
+    Interval<float> voltageRange = {0.0f, 90.0f};
     std::vector<ChannelIdx> channelMapping =
         arrus::getRange<ChannelIdx>(0, 192);
 
