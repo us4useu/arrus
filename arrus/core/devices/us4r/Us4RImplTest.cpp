@@ -103,6 +103,8 @@ TEST(Us4RImplTest, LimitsRxDelayToMaximumRxDelay) {
         )
     ).getTxRx();
     float rxDelay = Us4RImpl::getRxDelay(op, MAX_RX_DELAY);
+    float expectedRxDelay = *std::max_element(std::begin(delays), std::end(delays)) + 300e-6f; // 300 us impulse
+    ASSERT_FLOAT_EQ(expectedRxDelay, rxDelay);
     // RX delay above the maximum: limited to the maximum.
     float maxRxDelay = rxDelay / 2;
     EXPECT_EQ(maxRxDelay, Us4RImpl::getRxDelay(op, maxRxDelay));
