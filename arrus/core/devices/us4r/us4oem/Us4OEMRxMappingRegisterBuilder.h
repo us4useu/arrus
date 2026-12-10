@@ -176,7 +176,7 @@ public:
                 ++channel;
             }
             ARRUS_REQUIRES_TRUE(mapping.size() <= nRxChannels,
-                                format("Too many conflicting/masked RX channels: {} RX slots are required, "
+                                std::format("Too many conflicting/masked RX channels: {} RX slots are required, "
                                        "only {} available.", mapping.size(), nRxChannels));
             // Register aperture.
             result.insert(sequenceId, opId, outputRxAperture);

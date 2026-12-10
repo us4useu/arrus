@@ -77,11 +77,11 @@ namespace arrus::devices {
                 // The number of raw (ADC clock) samples must be divisible by 64.
                 ARRUS_VALIDATOR_EXPECT_DIVISIBLE_M(numberOfSamples, 64u / descriptor.getRxInterleave(), firingStr);
                 ARRUS_VALIDATOR_EXPECT_IN_RANGE_M(op.getRxDecimationFactor(), 0, 10, firingStr);
-                if(descriptor.getRxInterleave() > 1) {
-                    // FPGA decimation would drop one input of each interleaved pair.
-                    ARRUS_VALIDATOR_EXPECT_TRUE_M(op.getRxDecimationFactor() == 1,
-                                                  "RX decimation is not supported for interleaved RX (AFE58JD32)." + firingStr);
-                }
+                //if(descriptor.getRxInterleave() > 1) {
+               //     // FPGA decimation would drop one input of each interleaved pair.
+                //    ARRUS_VALIDATOR_EXPECT_TRUE_M(op.getRxDecimationFactor() == 1,
+                //                                  "RX decimation is not supported for interleaved RX (AFE58JD32)." + firingStr);
+               // }
                 ARRUS_VALIDATOR_EXPECT_IN_INTERVAL_M(op.getPri(), txRxLimits.getPri(), firingStr);
                 ARRUS_VALIDATOR_EXPECT_TRUE_M(op.getRxDecimationFactor() == decimationFactor,
                                               "Decimation factor should be the same for all operations." + firingStr);

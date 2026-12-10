@@ -264,7 +264,7 @@ class Us4R(Device, Ultrasound):
             sequences=sequences,
             medium=medium
         )
-        self.set_tgc(tgc)
+        #self.set_tgc(tgc)
 
     def get_probe_model(self, ordinal=0):
         """
