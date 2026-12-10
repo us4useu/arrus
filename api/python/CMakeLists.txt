@@ -140,7 +140,7 @@ configure_file(${INIT_PY_IN}  ${INIT_PY_OUT})
 
 
 if ("${ARRUS_BUILD_PLATFORM}" STREQUAL "windows")
-    set(ARRUS_TARGET_SHARED_OBJECT_FILE "${PROJECT_BINARY_DIR}/arrus/core/Release/arrus-core.dll")
+    set(ARRUS_TARGET_SHARED_OBJECT_FILE "$<TARGET_FILE:arrus-core>")
 
     add_custom_command(OUTPUT ${TIMESTAMP}
             COMMAND
