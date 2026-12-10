@@ -48,6 +48,10 @@ public:
         }
     }
 
+    void log(const ::us4us::us4r::LogSeverity severity, const char *msg) override {
+        log(severity, std::string(msg));
+    }
+
     template<typename... Args> requires (std::formattable<Args, char> && ...)
     void log(const ::us4us::us4r::LogSeverity severity, const std::string &fmt, Args... args) {
         log(severity, std::vformat(fmt, std::make_format_args(args...)));
