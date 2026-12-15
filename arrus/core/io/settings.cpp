@@ -500,6 +500,7 @@ Us4RSettings readUs4RSettings(const proto::Us4RSettings &us4r, const SettingsDic
     std::vector<Ordinal> adapterToUs4RModuleNr;
     int txFrequencyRange = 1;
     bool allowDuplicateOEMIds = true; // default values
+    bool maskDVDDInterrupt = false; // default value
 
     if (us4r.has_hv()) {
         auto &manufacturer = us4r.hv().model_id().manufacturer();
@@ -530,6 +531,7 @@ Us4RSettings readUs4RSettings(const proto::Us4RSettings &us4r, const SettingsDic
             adapterToUs4RModuleNr.emplace_back(static_cast<Ordinal>(nr));
         }
     }
+    maskDVDDInterrupt = us4r.mask_dvdd_failure_check();
     WatchdogSettings watchdog = WatchdogSettings::defaultSettings();
     if(us4r.has_watchdog()) {
         auto enabled = us4r.watchdog().enabled();
@@ -578,7 +580,8 @@ Us4RSettings readUs4RSettings(const proto::Us4RSettings &us4r, const SettingsDic
             bitstreams,
             limits,
             watchdog,
-            allowDuplicateOEMIds
+            allowDuplicateOEMIds,
+            maskDVDDInterrupt
     };
 }
 Us4OEMSettings::ReprogrammingMode convertToReprogrammingMode(proto::Us4OEMSettings_ReprogrammingMode mode) {
