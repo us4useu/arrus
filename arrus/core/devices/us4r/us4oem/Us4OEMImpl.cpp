@@ -639,11 +639,33 @@ void Us4OEMImpl::setTestPattern(RxTestPattern pattern) {
 std::pair<uint32_t, float> Us4OEMImpl::getTxStartSampleNumberAfeDemod(float ddcDecimationFactor) {
     //DDC RX offset (valid data offset)
     uint32_t txOffset = descriptor.getSampleTxStart();
-    uint32_t rxOffset = 34u + (uint32_t)(16 * ddcDecimationFactor);
-    uint32_t filterDelay = (uint32_t)(8 * ddcDecimationFactor);
-
     float decInt = 0;
     float decFloat = modf(ddcDecimationFactor, &decInt);
+
+    
+    uint32_t firstSample = 0u; // intentionally incorrect and detectable value.
+    if (getVariant() == Us4OEM::Variant::PLUS_RX_32) {
+        firstSample = 34u; 
+    }
+    else if (getVariant() == Us4OEM::Variant::PLUS_HF) {
+        // NOTE: the below was determined and verified experimentally on the gold OEM+HF.
+        // The first I sample seems to be at 39 cycle @ 120 MHz.
+        // One IQ sample takes ddcDecimationFactor "OEM" samples, with the pattern: "II..IQQ..Q00..0".
+        // I and Q are repated 1, 2, 4, 8 times, the rest OEM samples are set to 0.
+        // We set that the acquisition starts at the last I sample in the above pattern.
+        auto d = (uint32_t) decInt;
+        uint32_t h = 1;
+        while (h < 8 && 4 * h <= d) {
+            h *= 2;
+        }
+        firstSample = 39u + h - 1;
+    }
+    else {
+        throw std::runtime_error("DDC is not support for this variant");
+    }	    
+
+    uint32_t rxOffset = firstSample + (uint32_t)(16 * ddcDecimationFactor);
+    uint32_t filterDelay = (uint32_t)(8 * ddcDecimationFactor);
 
     uint32_t dataStep = (uint32_t)decInt;
     if (decFloat == 0.5f) {
@@ -659,7 +681,7 @@ std::pair<uint32_t, float> Us4OEMImpl::getTxStartSampleNumberAfeDemod(float ddcD
             this->logger->log(LogSeverity::INFO,
                           ::arrus::format("Decimation factor {} causes RX data to start after the moment TX starts."
                                           " Delay TX by {} microseconds to align start of RX data with start of TX.",
-                                          ddcDecimationFactor, (float)(rxOffset - txOffset - filterDelay)/65.0f));
+                                          ddcDecimationFactor, (float)(rxOffset - txOffset - filterDelay)/(descriptor.getSamplingFrequency() / 1e6f)));
             this->isDecimationFactorAdjustmentLogged = true;
         }
     } else {
