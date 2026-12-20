@@ -147,8 +147,6 @@ Us4OEMUploadResult Us4OEMImpl::upload(const std::vector<us4r::TxRxParametersSequ
                                       const std::vector<std::vector<arrus::framework::NdArray>> &txDelays,
                                       const std::vector<TxTimeout> &txTimeouts) {
     std::unique_lock<std::mutex> lock{stateMutex};
-    ARRUS_REQUIRES_TRUE_IAE(!(ddc.has_value() && descriptor.getRxInterleave() > 1),
-                            "Digital down conversion is not supported for interleaved RX (AFE58JD32).");
     validate(sequences, rxBufferSize);
     setTgcCurve(sequences);
     ius4oem->resetSequencer();

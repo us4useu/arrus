@@ -91,6 +91,7 @@ public:
     virtual std::pair<float, float> getTGCValueRange() const = 0;
     virtual bool isAFEJD18() = 0;
     virtual bool isAFEJD48() = 0;
+    virtual bool isAFEJD32() = 0;
 
     /** Sets the TX delay profiles to the given sequences */
     virtual void setTxDelaysProfiles(const std::vector<std::pair<size_t, size_t>> &profiles) = 0;

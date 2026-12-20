@@ -155,6 +155,11 @@ public:
     bool isAFEJD48() override {
         return getOemVersion() == 3;
     }
+    
+    bool isAFEJD32() override {
+        return getOemVersion() == 4;
+    }
+
     void clearDMACallbacks() override;
     std::pair<float, float> getTGCValueRange() const override;
 

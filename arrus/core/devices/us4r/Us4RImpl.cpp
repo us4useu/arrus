@@ -887,17 +887,15 @@ std::vector<float> Us4RImpl::getTgcCurvePoints(float maxT) const {
     float nominalFs = getSamplingFrequency();
     // TGC curve offset (relative to the first acquired sample), TGC time resolution
     uint16_t offset = 0, tgcT = 0;
-    if(us4oems.at(0)->isAFEJD18()) {
+    if (us4oems.at(0)->isAFEJD18()) {
         offset = 359;
         tgcT = 153;
-    }
-    else if (us4oems.at(0)->isAFEJD48()) {
+    } else if (us4oems.at(0)->isAFEJD48()) {
         offset = 359;
         tgcT = 120;
-    }
-    else {
-        // E.g. AFE58JD32: no TGC curve support yet.
-        throw IllegalArgumentException("TGC curve is not supported for this us4OEM AFE.");
+    } else if (us4oems.at(0)->isAFEJD32()) {
+        offset = 0;
+        tgcT = 4;
     }
 
     // TODO try avoid converting from samples to time then back to samples?
