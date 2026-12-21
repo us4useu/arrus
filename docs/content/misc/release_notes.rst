@@ -1,8 +1,11 @@
 Release notes
 =============
 
-0.13.x
-------
+0.13.9
+
+- core (driver)
+
+    - Implemented optional pulser DVDD interrupt masking #M_OEM-376.
 
 0.13.8
 
