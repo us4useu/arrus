@@ -70,17 +70,17 @@ TEST(Us4RImplTest, CalculatesCorrectRxDelay) {
     };
     TxRxSequence seq{txrxs, {}};
 
-    float actualRxDelay0 = Us4RImpl::getRxDelay(seq.getOps().at(0), MAX_RX_DELAY);
+    float actualRxDelay0 = Us4RImpl::getRxDelay(seq.getOps().at(0), TxWaveformConverter{130e6f}, MAX_RX_DELAY);
     float expectedRxDelay0 = *std::max_element(std::begin(delays0), std::end(delays0)) + 1e-6f; // 1 us impulse
     EXPECT_EQ(expectedRxDelay0, actualRxDelay0);
 
     float expectedRxDelay1 = *std::max_element(std::begin(delays1), std::end(delays1)) + 2e-6f; // 2 us impulse
-    float actualRxDelay1 = Us4RImpl::getRxDelay(seq.getOps().at(1), MAX_RX_DELAY);
+    float actualRxDelay1 = Us4RImpl::getRxDelay(seq.getOps().at(1), TxWaveformConverter{130e6f}, MAX_RX_DELAY);
     EXPECT_EQ(expectedRxDelay1, actualRxDelay1);
 
 
     float expectedRxDelay2 = *std::max_element(std::begin(delays0), std::begin(delays0) + 10) + 2e-6f; // 2 us impulse
-    float actualRxDelay2 = Us4RImpl::getRxDelay(seq.getOps().at(2), MAX_RX_DELAY);
+    float actualRxDelay2 = Us4RImpl::getRxDelay(seq.getOps().at(2), TxWaveformConverter{130e6f}, MAX_RX_DELAY);
     EXPECT_EQ(expectedRxDelay2, actualRxDelay2);
 }
 
@@ -102,14 +102,14 @@ TEST(Us4RImplTest, LimitsRxDelayToMaximumRxDelay) {
             x.pulse = pulse
         )
     ).getTxRx();
-    float rxDelay = Us4RImpl::getRxDelay(op, MAX_RX_DELAY);
+    float rxDelay = Us4RImpl::getRxDelay(op, TxWaveformConverter{130e6f}, MAX_RX_DELAY);
     float expectedRxDelay = *std::max_element(std::begin(delays), std::end(delays)) + 300e-6f; // 300 us impulse
     ASSERT_FLOAT_EQ(expectedRxDelay, rxDelay);
     // RX delay above the maximum: limited to the maximum.
     float maxRxDelay = rxDelay / 2;
-    EXPECT_EQ(maxRxDelay, Us4RImpl::getRxDelay(op, maxRxDelay));
+    EXPECT_EQ(maxRxDelay, Us4RImpl::getRxDelay(op, TxWaveformConverter{130e6f}, maxRxDelay));
     // RX delay below the maximum: unchanged.
-    EXPECT_EQ(rxDelay, Us4RImpl::getRxDelay(op, rxDelay*2));
+    EXPECT_EQ(rxDelay, Us4RImpl::getRxDelay(op, TxWaveformConverter{130e6f}, rxDelay*2));
     // RX NOP: 0, regardless of the maximum.
     auto rxNop = ARRUS_STRUCT_INIT_LIST(
         TestTxRxParams,
@@ -120,7 +120,7 @@ TEST(Us4RImplTest, LimitsRxDelayToMaximumRxDelay) {
             x.pulse = pulse
         )
     ).getTxRx();
-    EXPECT_EQ(0.0f, Us4RImpl::getRxDelay(rxNop, maxRxDelay));
+    EXPECT_EQ(0.0f, Us4RImpl::getRxDelay(rxNop, TxWaveformConverter{130e6f}, maxRxDelay));
 }
 
 //TEST_F(A2OConverterTestMappingEsaote3, SetsSubapertureCorrectly) {
