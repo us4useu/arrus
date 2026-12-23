@@ -337,9 +337,10 @@ public:
         auto &element = this->elements[elementNr];
         try {
             element->signal(n);
-        } catch (const IllegalArgumentException &e) {
+        } catch (const IllegalStateException &) {
+            guard.unlock();
             this->markAsInvalid();
-            throw e;
+            throw;
         }
         if (element->isElementReady()) {
             guard.unlock();
