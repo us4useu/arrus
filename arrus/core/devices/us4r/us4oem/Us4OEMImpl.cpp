@@ -642,12 +642,13 @@ std::pair<uint32_t, float> Us4OEMImpl::getTxStartSampleNumberAfeDemod(float ddcD
     float decInt = 0;
     float decFloat = modf(ddcDecimationFactor, &decInt);
 
-    
     uint32_t firstSample = 0u; // intentionally incorrect and detectable value.
-    if (getVariant() == Us4OEM::Variant::PLUS_RX_32) {
+
+    const auto variant = getVariant();
+    if (variant == Us4OEM::Variant::PLUS_RX_32 || variant == Us4OEM::Variant::LEGACY) {
         firstSample = 34u; 
     }
-    else if (getVariant() == Us4OEM::Variant::PLUS_HF) {
+    else if (variant == Us4OEM::Variant::PLUS_HF) {
         // NOTE: the below was determined and verified experimentally on the gold OEM+HF.
         // The first I sample seems to be at 39 cycle @ 120 MHz.
         // One IQ sample takes ddcDecimationFactor "OEM" samples, with the pattern: "II..IQQ..Q00..0".
