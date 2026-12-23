@@ -760,9 +760,17 @@ Us4RImpl::uploadSequences(const std::vector<TxRxSequence> &sequences, uint16 buf
     std::vector<std::vector<FrameChannelMapping::Handle>> oemsFCMs;
     float rxTimeOffset = 0.0f;
     for (SequenceId sId = 0; sId < nSequences; ++sId) { oemsFCMs.emplace_back(); }
+    // Program all OEMs concurrently.
+    // if any of the uploads fails, the futures' destructors wait for the remaining ones to finish.
+    std::vector<std::future<Us4OEMUploadResult>> uploadResults;
     for (Ordinal oem = 0; oem < noems; ++oem) {
-        auto uploadResult = us4oems.at(oem)->upload(sequencesByOEM.at(oem), bufferSize, workMode, ddc,
-                                                    oemDelaysByOEMBySequence.at(oem), timeouts.getTimeouts());
+        uploadResults.push_back(std::async(std::launch::async, [&, oem]() {
+            return us4oems.at(oem)->upload(sequencesByOEM.at(oem), bufferSize, workMode, ddc,
+                                           oemDelaysByOEMBySequence.at(oem), timeouts.getTimeouts());
+        }));
+    }
+    for (Ordinal oem = 0; oem < noems; ++oem) {
+        auto uploadResult = uploadResults.at(oem).get();
         buffers.emplace_back(uploadResult.getBufferDescription());
         auto oemFCM = uploadResult.acquireFCMs();
         if (oem==0) { rxTimeOffset = uploadResult.getRxTimeOffset(); }
